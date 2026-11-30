@@ -2,6 +2,7 @@ import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { Button } from "@/components/ui/button";
 import { blackFridayPrice, blackFridayLink, isBlackFriday, GIFT_VOUCHER_DISCOUNT } from "@/lib/blackFriday";
 import BlackFridayBadge from "@/components/BlackFridayBadge";
 import { reformerMembershipPlans, matMembershipPlans, popUpMemberPrice, popUpPrice, type MembershipPlan } from "@/lib/membershipPlans";
@@ -96,6 +97,26 @@ const Pricing = () => {
               >
                 {t === "reformer" ? "Reformer" : "Mat, Barre & Yoga"}
               </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Intro offers */}
+        <section className="container mx-auto max-w-6xl px-5 py-12 md:py-16">
+          <Eyebrow>New here?</Eyebrow>
+          <h2 className="font-heading italic text-4xl md:text-6xl">Your first taste of balance<Dot /></h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {(["reformer", "mat"] as ClassType[]).map((offerType) => (
+              <article key={offerType} className="flex min-w-0 flex-col rounded-lg border border-border bg-sage/15 p-6 md:p-8">
+                <h3 className="font-heading italic text-2xl">{offerType === "reformer" ? "Reformer" : "Mat, Barre & Yoga"}</h3>
+                <p className="mt-3 text-lg font-semibold">{data[offerType].intro.label}</p>
+                <p className="mt-3 mb-6 text-sm text-foreground/75">{data[offerType].where}</p>
+                <Button asChild className="mt-auto h-auto w-full whitespace-normal bg-sage text-sage-foreground px-4 py-3 hover:bg-sage/80">
+                  <a href={data[offerType].intro.link} target="_blank" rel="noopener noreferrer">
+                    Claim intro · {offerType === "reformer" ? "Reformer" : "Mat, Barre & Yoga"} →
+                  </a>
+                </Button>
+              </article>
             ))}
           </div>
         </section>
