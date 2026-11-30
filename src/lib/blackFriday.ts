@@ -3,6 +3,8 @@
 export const BLACK_FRIDAY_START = new Date("2026-11-27T00:00:00Z");
 export const BLACK_FRIDAY_END = new Date("2026-11-30T00:00:00Z"); // exclusive
 export const GIFT_VOUCHER_DISCOUNT = 15;
+// The 2026 promotion is retired, including editor and query-string previews.
+const BLACK_FRIDAY_RETIRED = true;
 
 /** Momence pack link -> [usual, sale] */
 export const blackFridayPacks: Record<string, [number, number]> = {
@@ -23,6 +25,7 @@ export const blackFridayLinks: Record<string, string> = {
 };
 
 export const isBlackFriday = (now: Date = new Date()): boolean => {
+  if (BLACK_FRIDAY_RETIRED) return false;
   if (typeof window !== "undefined") {
     const { search, hostname } = window.location;
     // Always show the sale in the Lovable editor preview so it can be reviewed before it starts.

@@ -2,6 +2,8 @@
 
 ## Technical & architecture rules
 
+- Retired promotions must fail closed in the shared sale gate, including preview overrides, and their public offer routes must redirect to regular pricing so expired checkout links cannot remain accessible.
+
 - Microsoft Clarity analytics: the tracking script (project ID `upky6ovmbb`) lives in `index.html`; data is pulled through the `clarity-report` edge function using the `CLARITY_API_TOKEN` secret (Clarity Data Export API, `https://www.clarity.ms/export-data/api/v1/project-live-insights`, `numOfDays` 1–3, up to 3 dimensions: Browser, Device, Country/Region, OS, Source, Medium, Campaign, Channel, URL). Traffic-report builds should combine this with project analytics; never surface the token.
 
 - Membership plans and rollover policy are sourced from `src/lib/membershipPlans.ts` and rendered by the shared MembershipSection, so all purchase surfaces stay consistent; checkout rules remain managed in Momence.

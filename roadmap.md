@@ -1,4 +1,5 @@
 # Roadmap (site audit)
+- [x] Retire Black Friday everywhere, restore regular pack prices/links, and redirect the expired sale page to Pricing (preview only)
 - [x] Black Friday: dedicated page with all three offers and direct purchase links
 - [x] Black Friday: pop-up and quick-buy guide lead to the dedicated page
 - [x] Black Friday: animated black mobile-menu highlight, visible only during the sale

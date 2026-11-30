@@ -7,7 +7,6 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import TrackingConsent from "./components/TrackingConsent";
 import SiteQuickBuyBar from "./components/SiteQuickBuyBar";
-import BlackFridayPopup from "./components/BlackFridayPopup";
 import Index from "./pages/Index";
 import Events from "./pages/Events";
 import About from "./pages/About";
@@ -52,7 +51,6 @@ import NotFound from "./pages/NotFound";
 import ThankYou from "./pages/ThankYou";
 import OnDemand from "./pages/OnDemand";
 import MembershipFaqs from "./pages/MembershipFaqs";
-import BlackFriday from "./pages/BlackFriday";
 
 const queryClient = new QueryClient();
 
@@ -65,7 +63,6 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <TrackingConsent />
-        <BlackFridayPopup />
         <Routes>
           <Route path="/" element={<Index />} />
 
@@ -114,7 +111,7 @@ const App = () => (
           <Route path="/shop" element={<Shop />} />
           <Route path="/on-demand" element={<OnDemand />} />
           <Route path="/membership-faqs" element={<MembershipFaqs />} />
-          <Route path="/black-friday" element={<BlackFriday />} />
+          <Route path="/black-friday" element={<Navigate to="/pricing" replace />} />
           <Route path="/font-preview" element={<FontPreview />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
