@@ -11,9 +11,9 @@ export type CommunityEvent = {
   locationLinks?: Record<string, string>;
   soldOut?: boolean;
   released: boolean;
-  /** Inclusive visibility boundary, expressed in Irish local time. */
+  /** Inclusive booking boundary, expressed in Irish local time. Events remain visible beforehand. */
   liveFrom?: string;
-  /** Exclusive visibility boundary, expressed in Irish local time. */
+  /** Exclusive removal boundary, expressed in Irish local time. */
   liveUntil?: string;
 };
 
@@ -137,10 +137,13 @@ export const communityEvents: CommunityEvent[] = [
 
 export function isEventVisible(event: CommunityEvent, now: Date = new Date()) {
   if (!event.released) return false;
-  const time = now.getTime();
-  if (event.liveFrom && time < new Date(event.liveFrom).getTime()) return false;
-  if (event.liveUntil && time >= new Date(event.liveUntil).getTime()) return false;
+  if (event.liveUntil && now.getTime() >= new Date(event.liveUntil).getTime()) return false;
   return true;
+}
+
+export function isEventBookingOpen(event: CommunityEvent, now: Date = new Date()) {
+  if (!isEventVisible(event, now)) return false;
+  return !event.liveFrom || now.getTime() >= new Date(event.liveFrom).getTime();
 }
 
 export function getPublishedEvents(now: Date = new Date()) {
@@ -149,7 +152,7 @@ export function getPublishedEvents(now: Date = new Date()) {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-// Evaluated when a visitor opens the site, so scheduled events appear without republishing.
+// Evaluated when a visitor opens the site. Future events are listed; their booking stays closed until liveFrom.
 export const publishedEvents = getPublishedEvents();
 
 export function eventPrice(category: CommunityEvent["category"], isMember = false) {
