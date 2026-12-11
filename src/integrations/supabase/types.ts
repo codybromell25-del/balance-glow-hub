@@ -26,6 +26,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -66,6 +67,7 @@ export type Database = {
           updated_at: string
           validity_days: number
         }
+        ComputedFields: never
         Insert: {
           class_count: number
           created_at?: string
@@ -113,6 +115,7 @@ export type Database = {
           updated_at: string
           what_to_expect: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           category_color?: string | null
@@ -160,6 +163,7 @@ export type Database = {
           subtitle: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           background_image?: string | null
           created_at?: string
@@ -207,6 +211,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           classes?: number | null
           created_at?: string
@@ -249,6 +254,7 @@ export type Database = {
           purchase_link: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           classes_per_month?: number | null
           created_at?: string
@@ -301,6 +307,7 @@ export type Database = {
           tagline: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -352,6 +359,7 @@ export type Database = {
           review_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name: string
