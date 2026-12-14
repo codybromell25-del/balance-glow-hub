@@ -4,7 +4,7 @@ import MembershipSection from "@/components/membership/MembershipSection";
 import SEO from "@/components/SEO";
 import { withBlackFriday } from "@/lib/blackFriday";
 import BlackFridayBadge from "@/components/BlackFridayBadge";
-import balanceLogo from "@/assets/balance-removebg-preview.png";
+import BrandLogo from "@/components/BrandLogo";
 import heroImgReformer from "@/assets/studio-blessington.jpg";
 import heroImgMat from "@/assets/balance-studio-interior-hero.jpg";
 import packsImgReformer from "@/assets/studio-instructor-helping.jpg";
@@ -57,7 +57,7 @@ const MembershipOffers = () => {
       {/* Minimal top bar — logo links home */}
       <header className="absolute top-0 left-0 right-0 z-20 px-6 md:px-10 py-5 flex justify-center md:justify-start items-center">
         <Link to="/" className="inline-flex items-center" aria-label="balance studios — home">
-          <img src={balanceLogo} alt="balance studios" className="h-16 w-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]" />
+          <BrandLogo dark alt="balance studios" className="h-16 w-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]" />
         </Link>
       </header>
 

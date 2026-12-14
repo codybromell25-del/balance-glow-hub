@@ -1,4 +1,5 @@
 # Roadmap (site audit)
+- [x] Christmas logo: use supplied artwork, matching icons, and restore regular branding on 2 January 2027 (preview only)
 - [x] Schedule automatic launch and removal times for the 2026–2027 pop-ups in Irish time
 - [x] Keep scheduled pop-ups visible before launch, but disable purchasing until their release time
 - [x] Retire Black Friday everywhere, restore regular pack prices/links, and redirect the expired sale page to Pricing (preview only)

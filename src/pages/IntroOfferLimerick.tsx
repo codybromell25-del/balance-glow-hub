@@ -8,7 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import SEO from "@/components/SEO";
-import balanceLogo from "@/assets/balance-removebg-preview.png";
+import BrandLogo from "@/components/BrandLogo";
 import heroImage from "@/assets/intro-offer-hero.jpeg";
 
 import limerickStudio2 from "@/assets/limerick-studio-2.jpg";
@@ -66,7 +66,7 @@ const IntroOfferLimerick = () => {
       {/* Minimal header */}
       <header className="w-full py-3 md:py-4 border-b border-border">
         <div className="container mx-auto px-4 flex justify-center">
-          <img src={balanceLogo} alt="balance reformer pilates" className="h-14 md:h-20 w-auto" />
+          <BrandLogo alt="balance reformer pilates" className="h-14 md:h-20 w-auto" />
         </div>
       </header>
 

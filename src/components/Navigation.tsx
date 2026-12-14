@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, User, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import balanceLogo from "@/assets/balance-removebg-preview.png";
+import BrandLogo from "@/components/BrandLogo";
 import AnnouncementBanner from "./AnnouncementBanner";
 import { isBlackFriday } from "@/lib/blackFriday";
 
@@ -72,7 +72,7 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <img src={balanceLogo} alt="balance reformer pilates" className="h-20 w-auto" />
+            <BrandLogo alt="balance reformer pilates" className="h-16 w-auto shrink-0" />
           </Link>
 
           {/* Desktop Navigation */}

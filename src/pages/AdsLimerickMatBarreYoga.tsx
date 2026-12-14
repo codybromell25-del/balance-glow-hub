@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Check, ShoppingCart, Clock, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
-import balanceLogo from "@/assets/balance-removebg-preview.png";
+import BrandLogo from "@/components/BrandLogo";
 import heroImage from "@/assets/balance-studio-interior-hero.jpg";
 import matImg from "@/assets/stock/stock-mat-pilates.jpg";
 import barreImg from "@/assets/stock/stock-barre.jpg";
@@ -70,8 +70,7 @@ const AdsLimerickMatBarreYoga = () => {
       {/* Minimal logo-only header */}
       <header className="w-full py-3 md:py-4 border-b border-border">
         <div className="container mx-auto px-4 flex justify-center">
-          <img
-            src={balanceLogo}
+          <BrandLogo
             alt="balance studios"
             className="h-14 md:h-20 w-auto"
           />

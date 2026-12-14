@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import LimerickLeadPopup from "@/components/LimerickLeadPopup";
 import { Button } from "@/components/ui/button";
 import { Sparkles, MapPin, Calendar, Users, Award } from "lucide-react";
-import balanceLogo from "@/assets/balance-removebg-preview.png";
+import BrandLogo from "@/components/BrandLogo";
 import studioReformersWide from "@/assets/studio-reformers-wide.jpg";
 import limerickReformer from "@/assets/limerick-reformer-instructor.jpg";
 import instructorLaughing from "@/assets/limerick-reformer-laughing.jpg";
@@ -160,8 +160,7 @@ const LimerickComingSoon = () => {
         <section className="py-16 md:py-24 bg-secondary/30">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <img
-                src={balanceLogo}
+              <BrandLogo
                 alt="balance logo"
                 className="h-16 w-auto mx-auto mb-6 opacity-90"
               />

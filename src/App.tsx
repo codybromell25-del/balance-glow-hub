@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+import SeasonalBrandIcons from "./components/SeasonalBrandIcons";
 import ScrollToTop from "./components/ScrollToTop";
 import TrackingConsent from "./components/TrackingConsent";
 import SiteQuickBuyBar from "./components/SiteQuickBuyBar";
@@ -61,6 +62,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <SeasonalBrandIcons />
         <ScrollToTop />
         <TrackingConsent />
         <Routes>

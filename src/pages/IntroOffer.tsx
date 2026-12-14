@@ -3,7 +3,7 @@ import { Check, ShoppingCart, Clock, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { useTestimonials } from "@/hooks/use-cms-data";
-import balanceLogo from "@/assets/balance-removebg-preview.png";
+import BrandLogo from "@/components/BrandLogo";
 import heroImage from "@/assets/intro-offer-hero.jpeg";
 
 const MOMENCE_URL =
@@ -51,7 +51,7 @@ const IntroOffer = () => {
       {/* Minimal header — logo only, no nav */}
       <header className="w-full py-6 md:py-8 border-b border-border">
         <div className="container mx-auto px-4 flex justify-center">
-          <img src={balanceLogo} alt="balance reformer pilates" className="h-24 md:h-32 w-auto" />
+          <BrandLogo alt="balance reformer pilates" className="h-24 md:h-32 w-auto" />
         </div>
       </header>
 
