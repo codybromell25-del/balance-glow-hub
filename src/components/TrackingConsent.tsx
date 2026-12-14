@@ -16,7 +16,6 @@ export default function TrackingConsent() {
   const [advertising, setAdvertising] = useState(false);
   const [error, setError] = useState(false);
   const [needsChoice, setNeedsChoice] = useState(false);
-  const [agree, setAgree] = useState(false);
   useEffect(() => {
     let live = true;
     getTrackingRegion().then(value => { if (!live) return; setRegion(value); setReady(true); setNeedsChoice(!readConsent() && requiresConsent(value)); syncTracking(value); });
@@ -34,8 +33,8 @@ export default function TrackingConsent() {
   useEffect(() => { if (ready) syncTracking(region); }, [ready, region, location.pathname]);
   const save = (a: boolean, b: boolean) => { if (!recordChoice(a, b, region)) { setError(true); return; } setSettings(false); setError(false); setNeedsChoice(false); };
   const bar = needsChoice && !settings ? <div role="region" aria-label="Cookie choice" className="fixed inset-x-3 bottom-24 md:bottom-6 md:left-auto md:right-6 md:max-w-sm z-[75] rounded-md border border-border bg-background p-4 shadow-lg">
-    <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-sage" /><span>I’m happy for balance to use cookies for analytics and ads. <a href="/cookies" className="underline">Cookie policy</a></span></label>
-    <div className="mt-3 flex items-center justify-between gap-2"><button type="button" className="text-xs underline" onClick={() => window.dispatchEvent(new Event("balance-cookie-settings"))}>Cookie settings</button><Button variant="sage" size="sm" onClick={() => save(agree, agree)}>Save</Button></div>
+    <p className="text-sm">We use cookies to improve the site and our ads. <a href="/cookies" className="underline">Learn more</a></p>
+    <div className="mt-3 flex items-center justify-between gap-2"><button type="button" className="text-xs underline" onClick={() => window.dispatchEvent(new Event("balance-cookie-settings"))}>Settings</button><div className="flex gap-2"><Button variant="quiet" size="sm" onClick={() => save(false, false)}>Reject</Button><Button variant="sage" size="sm" onClick={() => save(true, true)}>Accept cookies</Button></div></div>
   </div> : null;
   return <>{bar}<Dialog open={settings} onOpenChange={setSettings}><DialogContent className="w-[calc(100%-2rem)] max-h-[85dvh] overflow-y-auto z-[70] rounded-md"><DialogTitle className="font-heading text-2xl">cookie settings<span className="text-sage">.</span></DialogTitle><DialogDescription>Essential storage remembers these choices. Optional tracking is your decision, and you can change it at any time.</DialogDescription>
     <label className="flex items-start gap-3 border-t border-border pt-4"><input type="checkbox" checked={analytics} onChange={e => setAnalytics(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-sage" /><span><strong>Analytics</strong><span className="block text-sm mt-1">Google Analytics and Microsoft Clarity measure browsing, device information and website interactions.</span></span></label>
