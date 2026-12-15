@@ -1,6 +1,10 @@
-import gripSocks from "@/assets/grip-socks.jpg";
-import toteBag from "@/assets/balance-tote-bag.jpg";
-import bagSocksBundle from "@/assets/bag-socks-bundle.jpg";
+import gripSocksAsset from "@/assets/grip-socks-christmas.png.asset.json";
+import toteBagAsset from "@/assets/balance-tote-bag-christmas.png.asset.json";
+import bagSocksBundleAsset from "@/assets/bag-socks-bundle-christmas.png.asset.json";
+
+const gripSocks = gripSocksAsset.url;
+const toteBag = toteBagAsset.url;
+const bagSocksBundle = bagSocksBundleAsset.url;
 
 export const STUDIOS = [
   { slug: "blessington", name: "Blessington" },
