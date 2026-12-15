@@ -30,6 +30,7 @@ export default {
         heavy: '950',
       },
       colors: {
+        forest: "hsl(var(--forest))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
