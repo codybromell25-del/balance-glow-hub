@@ -15,12 +15,12 @@ const ProductCard = ({ item, studio }: { item: ShopItem; studio: StudioSlug | nu
 
   return (
     <div className="group flex flex-col w-full max-w-xs sm:max-w-sm">
-      <div className="aspect-square overflow-hidden rounded-2xl bg-sage/30">
+      <div className={`aspect-square overflow-hidden rounded-2xl ${item.id === "grip-socks" ? "bg-secondary/30" : "bg-sage/30"}`}>
         <img
           src={item.image}
           alt={item.title}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`w-full h-full transition-transform duration-500 ${item.id === "grip-socks" ? "object-contain" : "object-cover group-hover:scale-105"}`}
         />
       </div>
       <div className="flex-1 pt-4">
