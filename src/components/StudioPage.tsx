@@ -23,13 +23,13 @@ interface StudioInfo {
   heroPosition?: string;
 }
 
-import { withBlackFriday } from "@/lib/blackFriday";
-import BlackFridayBadge from "@/components/BlackFridayBadge";
+import { withWinterSale } from "@/lib/winterSale";
+import SaleBadge from "@/components/SaleBadge";
 interface StudioPageProps {
   studioInfo: StudioInfo;
 }
 
-const classPacks: { classes: number; price: string; oldPrice?: string; description: string; link: string }[] = withBlackFriday([
+const classPacks: { classes: number; price: string; oldPrice?: string; description: string; link: string }[] = withWinterSale([
   { classes: 1, price: "€24", description: "Book any balance. class with this flexible single session.", link: "https://momence.com/balance/membership/Single-Reformer-Class/573997" },
   { classes: 3, price: "€65", description: "Get access to 3 classes to use whenever you like.", link: "https://momence.com/Balance/membership/3-Reformer-Classes/573988" },
   { classes: 6, price: "€130", description: "Get access to 6 classes to use whenever you like.", link: "https://momence.com/Balance/membership/6-Reformer-Classes/573990" },
@@ -433,7 +433,7 @@ const StudioPage = ({ studioInfo }: StudioPageProps) => {
                   </h3>
                   {pack.oldPrice && (
                     <div className="mb-4">
-                      <BlackFridayBadge />
+                      <SaleBadge />
                     </div>
                   )}
                   

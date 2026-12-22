@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import BlackFridayBadge from "@/components/BlackFridayBadge";
 import { GIFT_VOUCHER_DISCOUNT, isBlackFriday } from "@/lib/blackFriday";
+import { isWinterSale, winterPlanOffer, WINTER_SALE_DATES } from "@/lib/winterSale";
+import { reformerMembershipPlans } from "@/lib/membershipPlans";
 
 const tickerItems = [
   "6 Reformer classes · €115",
@@ -12,13 +14,22 @@ const tickerItems = [
   "Friday 27 — Sunday 29 November",
 ];
 
+// The membership line only shows once the half-price memberships can actually be bought.
+const winterItems = () => [
+  ...(reformerMembershipPlans.some((p) => winterPlanOffer(p)) ? ["50% off your first month · 4, 8 & 12-class memberships"] : []),
+  ...tickerItems.slice(0, 5),
+  WINTER_SALE_DATES,
+];
+
 /** Dark animated strip across the top of the home hero, linking to the Black Friday page. */
 const HeroBlackFridayBanner = () => {
-  if (!isBlackFriday()) return null;
+  const winter = isWinterSale();
+  if (!winter && !isBlackFriday()) return null;
+  const items = winter ? winterItems() : tickerItems;
 
   return (
     <a
-      href="/black-friday"
+      href={winter ? "/pricing" : "/black-friday"}
       className="group relative z-20 block shrink-0 overflow-hidden border-b border-sage/30 bg-foreground text-background transition-colors hover:bg-[#141210]"
     >
       {/* soft sage glows breathing behind the copy */}
@@ -28,14 +39,14 @@ const HeroBlackFridayBanner = () => {
       <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-sage/25 to-transparent motion-safe:animate-bf-sweep" />
 
       <div className="container relative mx-auto flex items-center gap-3 px-4 py-2.5 md:gap-5 md:px-12 md:py-3 lg:px-16">
-        <BlackFridayBadge size="sm" className="!text-sage !bg-sage/15" />
+        <BlackFridayBadge size="sm" label={winter ? "Winter Sale" : undefined} className="!text-sage !bg-sage/15" />
 
         {/* rolling list of everything on offer */}
         <span aria-hidden className="bf-fade-edges relative hidden flex-1 overflow-hidden md:block">
           <span className="flex w-max motion-safe:animate-bf-marquee">
             {[0, 1].map((pass) => (
               <span key={pass} className="flex items-center gap-6 pr-6">
-                {tickerItems.map((item) => (
+                {items.map((item) => (
                   <span key={`${pass}-${item}`} className="flex items-center gap-6 whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.16em] text-background">
                     {item}
                     <span className="h-1 w-1 rounded-full bg-sage" />

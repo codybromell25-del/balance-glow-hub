@@ -2,11 +2,12 @@ import { Button } from "@/components/ui/button";
 import { ShoppingCart, MapPin } from "lucide-react";
 import HeroBlackFridayBanner from "@/components/home/HeroBlackFridayBanner";
 import { isBlackFriday } from "@/lib/blackFriday";
+import { isWinterSale } from "@/lib/winterSale";
 import heroImage from "@/assets/studio-blessington.jpg";
 const HeroSection = () => {
   // During the Black Friday sale the hero carries an extra strip, so phones get a
   // tighter vertical rhythm to keep every button clear of the bottom quick-buy bar.
-  const bf = isBlackFriday();
+  const bf = isBlackFriday() || isWinterSale();
   const tight = (a: string, b: string) => (bf ? a : b);
   return <section className="min-h-[calc(100svh-108px)] md:min-h-[85vh] flex flex-col relative overflow-hidden">
       <img src={heroImage} alt="" aria-hidden="true" decoding="async" className="absolute inset-0 h-full w-full object-cover transform-gpu" />

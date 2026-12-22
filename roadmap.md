@@ -53,3 +53,10 @@
 - [ ] Quick-buy bar: tap counts still read by hand from the Clarity dashboard — a first-party counter needs owner approval
 - [x] Home banner: dark animated Black Friday strip across the top of the hero, linking to /black-friday
 - [x] Home hero: slim down both "Claim intro" pills (smaller padding and type on phone and desktop)
+
+## Winter Sale (26 Dec 2026 – 4 Jan 2027)
+- [x] Pack sale prices and dates built on every purchase surface, plus home banner (preview only)
+- [ ] Membership half-price first month: waiting on Cody for five Momence checkout links or a promo code (hidden from visitors until then)
+- [ ] Confirm pack checkout links (currently the Black Friday ones)
+- [ ] Mat certification 10% offer: waiting on Cody's approval and checkout links
+- [ ] Publish before 26 December: waiting for Cody's go

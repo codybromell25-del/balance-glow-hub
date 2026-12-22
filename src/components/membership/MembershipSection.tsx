@@ -1,6 +1,8 @@
 import { ArrowRight, BookOpen, CalendarHeart, Gift, RotateCcw, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { matMembershipPlans, reformerMembershipPlans, rolloverCopy } from "@/lib/membershipPlans";
+import { isWinterSale, winterPlanOffer, WINTER_SALE_DATES, WINTER_SALE_MIN_MONTHS } from "@/lib/winterSale";
+import SaleBadge from "@/components/SaleBadge";
 
 export default function MembershipSection({ classType = "reformer" }: { classType?: "reformer" | "mat" }) {
   const plans = classType === "reformer" ? reformerMembershipPlans : matMembershipPlans;
@@ -19,14 +21,15 @@ export default function MembershipSection({ classType = "reformer" }: { classTyp
         </div>
       </div>
       <div className={`grid gap-x-6 ${classType === "reformer" ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-2"} mt-6`}>
-        {plans.map(plan => <div key={plan.classes} className="py-6 border-b border-border flex flex-col">
+        {plans.map(plan => { const offer = winterPlanOffer(plan); return <div key={plan.classes} className="py-6 border-b border-border flex flex-col">
           <h3 className="text-xl">{plan.classes === "Unlimited" ? "Unlimited" : `${plan.classes} classes`}</h3>
-          <p className="mt-4 font-heading text-4xl">€{plan.price}</p><p className="text-sm mt-1">per month</p>
+          {offer ? <><div className="mt-3"><SaleBadge /></div><p className="mt-3 font-heading text-4xl flex flex-wrap items-baseline gap-x-2"><s className="text-xl text-foreground/40">€{plan.price}</s>€{Number.isInteger(offer.firstMonth) ? offer.firstMonth : offer.firstMonth.toFixed(2)}</p><p className="text-sm mt-1">first month, then €{plan.price} per month</p></> : <><p className="mt-4 font-heading text-4xl">€{plan.price}</p><p className="text-sm mt-1">per month</p></>}
           <p className="text-sm mt-4 mb-4">{typeof plan.classes === "number" ? `€${(plan.price / plan.classes).toFixed(2)} per class` : "Make movement your rhythm"}</p>
           <p className="flex gap-2 items-center text-sm mb-5"><Check className="w-4 h-4 shrink-0 text-sage-deep" />{plan.classes === "Unlimited" ? "Daily Reformer classes" : "Unused credits roll over"}</p>
-          {plan.link ? <Button asChild variant="sage" className="w-full mt-auto"><a href={plan.link} target="_blank" rel="noopener noreferrer" aria-label={`Join ${plan.classes} ${classType} monthly membership`}>Join now <ArrowRight /></a></Button> : <div className="mt-auto text-sm py-2">Joining link coming soon</div>}
-        </div>)}
+          {offer && !offer.link ? <div className="mt-auto rounded-md border border-dashed border-border px-3 py-2 text-center text-sm">Sale checkout link needed</div> : plan.link ? <Button asChild variant="sage" className="w-full mt-auto"><a href={offer?.link ?? plan.link} target="_blank" rel="noopener noreferrer" aria-label={`Join ${plan.classes} ${classType} monthly membership`}>Join now <ArrowRight /></a></Button> : <div className="mt-auto text-sm py-2">Joining link coming soon</div>}
+        </div>; })}
       </div>
+      {isWinterSale() && plans.some(p => winterPlanOffer(p)) && <p className="text-sm leading-relaxed mt-6"><strong>Winter Sale, {WINTER_SALE_DATES}.</strong> 50% off your first month with a {WINTER_SALE_MIN_MONTHS}-month minimum. Already a member? You get 50% off your next month. One offer per person; Unlimited is not included.</p>}
       <p className="text-xs leading-relaxed mt-6">Auto-renews monthly. Cancel with 7 days’ notice before your next billing date. Rollover applies to limited monthly memberships, not Unlimited. The pop-up discount does not apply to holiday bring-a-guest classes. {classType === "reformer" ? "Reformer classes are available at all six studios." : "Mat, Barre & Yoga are available in Limerick and Kildare Town."} <a href="/membership-faqs" className="underline">Read the membership FAQs</a>.</p>
     </div>
   </section>;

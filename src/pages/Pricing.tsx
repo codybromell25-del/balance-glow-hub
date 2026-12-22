@@ -3,8 +3,8 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import { blackFridayPrice, blackFridayLink, isBlackFriday, GIFT_VOUCHER_DISCOUNT } from "@/lib/blackFriday";
-import BlackFridayBadge from "@/components/BlackFridayBadge";
+import { isWinterSale, salePackPrice, salePackLink, winterPlanOffer, WINTER_SALE_DATES, WINTER_SALE_MIN_MONTHS } from "@/lib/winterSale";
+import SaleBadge from "@/components/SaleBadge";
 import { reformerMembershipPlans, matMembershipPlans, popUpMemberPrice, popUpPrice, type MembershipPlan } from "@/lib/membershipPlans";
 
 type ClassType = "reformer" | "mat";
@@ -39,8 +39,12 @@ export const data: Record<ClassType, { dropIn: number; plans: MembershipPlan[]; 
   },
 };
 
-export const planItem = (p: MembershipPlan) => ({ label: p.classes === "Unlimited" ? "Unlimited monthly" : `${p.classes} classes / month`, price: p.price, link: p.link });
-export const packItem = (p: Pack) => ({ label: p.classes === 1 ? "1 class" : `${p.classes}-class pack`, price: blackFridayPrice(p.link) ?? p.price, link: blackFridayLink(p.link) });
+export const planItem = (p: MembershipPlan) => {
+  const offer = winterPlanOffer(p);
+  const label = p.classes === "Unlimited" ? "Unlimited monthly" : `${p.classes} classes / month`;
+  return offer ? { label: `${label} · 1st month`, price: offer.firstMonth, was: p.price, link: offer.link } : { label, price: p.price, link: p.link };
+};
+export const packItem = (p: Pack) => ({ label: p.classes === 1 ? "1 class" : `${p.classes}-class pack`, price: salePackPrice(p.link) ?? p.price, was: salePackPrice(p.link) === undefined ? undefined : p.price, link: salePackLink(p.link) });
 const eur = (n: number) => `€${Number.isInteger(n) ? n : n.toFixed(2)}`;
 const gridCols: Record<number, string> = { 2: "lg:grid-cols-2 max-w-2xl mx-auto", 3: "lg:grid-cols-3 max-w-2xl mx-auto", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
 const isNum = (p: MembershipPlan): p is MembershipPlan & { classes: number } => typeof p.classes === "number";
@@ -63,6 +67,14 @@ const Pricing = () => {
   const [freq, setFreq] = useState(1);
   const d = data[type];
   const popularIdx = 1;
+  const sale = isWinterSale();
+  const planSale = sale && d.plans.some((p) => winterPlanOffer(p));
+  const saleNote = (
+    <p className="mb-8 rounded-2xl border border-sage/60 bg-sage/15 px-5 py-4 text-sm text-foreground/80">
+      <SaleBadge className="mr-3 align-middle" />
+      <strong>{WINTER_SALE_DATES}.</strong> 50% off your first month on 4, 8{type === "reformer" ? " and 12" : ""}-class memberships, with a {WINTER_SALE_MIN_MONTHS}-month minimum. Already a member? You get 50% off your next month. One offer per person; Unlimited is not included.
+    </p>
+  );
 
   const suggestion = (() => {
     const wanted = [4, 8, 12, Infinity][freq];
@@ -131,19 +143,31 @@ const Pricing = () => {
             </p>
           </div>
 
+          {planSale && saleNote}
           <div className={`grid gap-4 grid-cols-1 sm:grid-cols-2 ${gridCols[d.plans.length] ?? "lg:grid-cols-5"}`}>
             {d.plans.map((p, i) => {
               const popular = i === popularIdx;
               const save = isNum(p) ? p.classes * d.dropIn - p.price : 0;
+              const offer = winterPlanOffer(p);
               return (
                 <div key={planName(p)} className={`relative flex flex-col rounded-3xl border bg-card p-6 ${popular ? "border-sage-deep shadow-xl" : "border-border"}`}>
                   {popular && (
                     <span className="absolute -top-3 left-6 rounded-full bg-sage-deep text-background text-xs px-3 py-1">Most chosen</span>
                   )}
                   <h3 className="font-heading italic text-xl">{planName(p)}</h3>
-                  <p className="mt-2 font-heading text-4xl xl:text-[2.6rem] whitespace-nowrap">
-                    {eur(p.price)} <span className="font-body text-sm text-foreground/60">/month</span>
-                  </p>
+                  {offer ? (
+                    <>
+                      <p className="mt-2 font-heading text-4xl xl:text-[2.6rem] flex flex-wrap items-baseline gap-x-2">
+                        <s className="text-xl text-foreground/40">{eur(p.price)}</s>
+                        {eur(offer.firstMonth)}
+                      </p>
+                      <p className="mt-1 text-sm text-foreground/70">first month, then {eur(p.price)}/month</p>
+                    </>
+                  ) : (
+                    <p className="mt-2 font-heading text-4xl xl:text-[2.6rem] whitespace-nowrap">
+                      {eur(p.price)} <span className="font-body text-sm text-foreground/60">/month</span>
+                    </p>
+                  )}
                   {isNum(p) ? (
                     <div className="mt-3 text-sm">
                       <p className="font-semibold">{eur(Math.round((p.price / p.classes) * 100) / 100)} per class</p>
@@ -160,9 +184,11 @@ const Pricing = () => {
                     <span className="text-sage-deep">✓</span>
                     {isNum(p) ? "Unused credits roll over" : d.unlimitedNote}
                   </p>
-                  {p.link ? (
+                  {offer && !offer.link ? (
+                    <p className="mt-6 rounded-xl border border-dashed border-border py-2.5 text-center text-sm text-foreground/60">Sale checkout link needed</p>
+                  ) : p.link ? (
                     <a
-                      href={p.link}
+                      href={offer?.link ?? p.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`mt-6 rounded-xl py-3 text-center font-heading transition hover:brightness-105 ${popular ? "bg-sage-deep text-background" : "bg-sage text-sage-foreground"}`}
@@ -201,29 +227,35 @@ const Pricing = () => {
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-3xl border border-border bg-card p-6 md:p-9">
               <h3 className="font-heading italic text-2xl pb-4 border-b border-border">Monthly memberships</h3>
-              {d.plans.map((p) => (
+              {d.plans.map((p) => { const offer = winterPlanOffer(p); return (
                 <div key={planName(p)} className="flex items-center gap-3 py-4 border-b border-border last:border-0 text-sm">
                   <p className="flex-1">
                     <span className="font-semibold">{planName(p)}</span>
                     <span className="text-foreground/60"> · {isNum(p) ? `${eur(Math.round((p.price / p.classes) * 100) / 100)}/class` : d.unlimitedNote.toLowerCase()}</span>
                   </p>
-                  <span className="font-heading text-2xl">{eur(p.price)}</span>
-                  {p.link ? (
-                    <a href={p.link} target="_blank" rel="noopener noreferrer" className="w-14 text-right font-semibold text-sage-deep">Join →</a>
+                  {offer ? (
+                    <span className="flex items-baseline gap-2">
+                      <span className="font-heading text-base text-foreground/40 line-through">{eur(p.price)}</span>
+                      <span className="font-heading text-2xl">{eur(offer.firstMonth)}</span>
+                    </span>
+                  ) : (
+                    <span className="font-heading text-2xl">{eur(p.price)}</span>
+                  )}
+                  {(offer ? offer.link : p.link) ? (
+                    <a href={offer?.link ?? p.link} target="_blank" rel="noopener noreferrer" className="w-14 text-right font-semibold text-sage-deep">Join →</a>
                   ) : (
                     <span className="w-14 text-right font-semibold text-sage-deep">Soon</span>
                   )}
                 </div>
-              ))}
+              ); })}
+              {planSale && <p className="pt-4 text-xs text-foreground/70">Winter Sale price is for your first month, then the usual monthly price. {WINTER_SALE_MIN_MONTHS}-month minimum.</p>}
             </div>
             <div className="rounded-3xl border border-border bg-card p-6 md:p-9">
               <h3 className="font-heading italic text-2xl pb-4 border-b border-border">Class packs</h3>
-              {isBlackFriday() && (
+              {sale && (
                 <div className="mt-4">
-                  <BlackFridayBadge />
-                  <p className="mt-2 text-xs text-foreground/70">
-                    Three days only. Memberships excluded. <a href="/gift-cards" className="underline">{GIFT_VOUCHER_DISCOUNT}% off gift vouchers</a>
-                  </p>
+                  <SaleBadge />
+                  <p className="mt-2 text-xs text-foreground/70">{WINTER_SALE_DATES} only.</p>
                 </div>
               )}
               {d.packs.map((k) => (
@@ -231,15 +263,15 @@ const Pricing = () => {
                   <p className="flex-1">
                     <span className="font-semibold">{k.classes} {k.classes === 1 ? "class" : "classes"}</span>
                   </p>
-                  {blackFridayPrice(k.link) !== undefined ? (
+                  {salePackPrice(k.link) !== undefined ? (
                     <span className="flex items-baseline gap-2">
                       <span className="font-heading text-base text-foreground/40 line-through">{eur(k.price)}</span>
-                      <span className="font-heading text-2xl">{eur(blackFridayPrice(k.link)!)}</span>
+                      <span className="font-heading text-2xl">{eur(salePackPrice(k.link)!)}</span>
                     </span>
                   ) : (
                     <span className="font-heading text-2xl">{eur(k.price)}</span>
                   )}
-                  <a href={blackFridayLink(k.link)} target="_blank" rel="noopener noreferrer" className="w-14 text-right font-semibold text-sage-deep">Buy →</a>
+                  <a href={salePackLink(k.link)} target="_blank" rel="noopener noreferrer" className="w-14 text-right font-semibold text-sage-deep">Buy →</a>
                 </div>
               ))}
             </div>
@@ -301,8 +333,13 @@ const Pricing = () => {
                   </div>
                 </div>
               )}
-              {suggestion.link ? (
-                <a href={suggestion.link} target="_blank" rel="noopener noreferrer" className="mt-5 block rounded-xl bg-sage-deep text-background py-3.5 text-center font-heading">
+              {winterPlanOffer(suggestion) && (
+                <p className="mt-4 text-sm"><SaleBadge className="mr-2 align-middle" /> First month {eur(winterPlanOffer(suggestion)!.firstMonth)}</p>
+              )}
+              {winterPlanOffer(suggestion) && !winterPlanOffer(suggestion)!.link ? (
+                <p className="mt-5 rounded-xl border border-dashed border-border py-3 text-center text-sm text-foreground/60">Sale checkout link needed</p>
+              ) : suggestion.link ? (
+                <a href={winterPlanOffer(suggestion)?.link ?? suggestion.link} target="_blank" rel="noopener noreferrer" className="mt-5 block rounded-xl bg-sage-deep text-background py-3.5 text-center font-heading">
                   Join {planName(suggestion)} →
                 </a>
               ) : (

@@ -1,7 +1,7 @@
 // Editorial "Black Friday" marker — soft sage wash, italic serif, no hard black pill.
-type Props = { className?: string; size?: "sm" | "md" };
+type Props = { className?: string; size?: "sm" | "md"; label?: string };
 
-const BlackFridayBadge = ({ className = "", size = "sm" }: Props) => {
+const BlackFridayBadge = ({ className = "", size = "sm", label = "Black Friday" }: Props) => {
   const dot = size === "md" ? "h-1.5 w-1.5" : "h-1 w-1";
   return (
     <span
@@ -15,7 +15,7 @@ const BlackFridayBadge = ({ className = "", size = "sm" }: Props) => {
           size === "md" ? "text-[15px]" : "text-[13px]"
         }`}
       >
-        Black Friday
+        {label}
       </span>
       <span aria-hidden className={`shrink-0 rounded-full bg-sage-deep dark:bg-sage ${dot}`} />
     </span>

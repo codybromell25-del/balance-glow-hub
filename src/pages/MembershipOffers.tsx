@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import MembershipSection from "@/components/membership/MembershipSection";
 import SEO from "@/components/SEO";
-import { withBlackFriday } from "@/lib/blackFriday";
-import BlackFridayBadge from "@/components/BlackFridayBadge";
+import { withWinterSale } from "@/lib/winterSale";
+import SaleBadge from "@/components/SaleBadge";
 import BrandLogo from "@/components/BrandLogo";
 import heroImgReformer from "@/assets/studio-blessington.jpg";
 import heroImgMat from "@/assets/balance-studio-interior-hero.jpg";
@@ -20,7 +20,7 @@ const sage = {
 type ClassType = "reformer" | "mat";
 
 type Pack = { classes: number; price: string; oldPrice?: string; link: string; featured?: boolean };
-const reformerPacks: Pack[] = withBlackFriday([
+const reformerPacks: Pack[] = withWinterSale([
   { classes: 1, price: "€24", link: "https://momence.com/balance/membership/Single-Reformer-Class/573997" },
   { classes: 3, price: "€65", link: "https://momence.com/Balance/membership/3-Reformer-Classes/573988" },
   { classes: 6, price: "€130", link: "https://momence.com/Balance/membership/6-Reformer-Classes/573990" },
@@ -28,7 +28,7 @@ const reformerPacks: Pack[] = withBlackFriday([
   { classes: 20, price: "€400", link: "https://momence.com/Balance/membership/20-Reformer-Classes/573995" },
 ]);
 
-const matPacks: Pack[] = withBlackFriday([
+const matPacks: Pack[] = withWinterSale([
   { classes: 1, price: "€15", link: "https://momence.com/m/573998" },
   { classes: 3, price: "€42", link: "https://momence.com/m/771509", featured: true },
   { classes: 6, price: "€84", link: "https://momence.com/m/771510" },
@@ -199,7 +199,7 @@ const MembershipOffers = () => {
                         </p>
                         {pack.oldPrice && (
                           <div className="mt-2">
-                            <BlackFridayBadge />
+                            <SaleBadge />
                           </div>
                         )}
                       </div>
