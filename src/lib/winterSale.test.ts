@@ -51,11 +51,24 @@ describe("Winter Sale memberships", () => {
     expect(winterMemberships[unlimited.link!]).toBeUndefined();
     expect(winterPlanOffer(unlimited, during)).toBeUndefined();
   });
-  test("a membership is only offered to visitors once it has its own sale checkout link", () => {
+  test("uses the five supplied Winter Sale checkout links", () => {
+    const expected: Record<string, string> = {
+      "https://momence.com/m/971003": "https://momence.com/m/1017563",
+      "https://momence.com/m/971006": "https://momence.com/m/1017564",
+      "https://momence.com/m/971005": "https://momence.com/m/1018182",
+      "https://momence.com/m/771514": "https://momence.com/m/1018183",
+      "https://momence.com/m/971008": "https://momence.com/m/1018184",
+    };
     for (const plan of [...reformerMembershipPlans, ...matMembershipPlans]) {
-      const offer = winterPlanOffer(plan, during);
-      if (winterMemberships[plan.link!]?.link) expect(offer?.link).toBeTruthy();
-      else expect(offer).toBeUndefined();
+      if (plan.classes === "Unlimited") continue;
+      expect(winterPlanOffer(plan, during)?.link).toBe(expected[plan.link!]);
+    }
+  });
+  test("every discounted membership has its own sale checkout", () => {
+    for (const plan of [...reformerMembershipPlans, ...matMembershipPlans]) {
+      if (plan.classes === "Unlimited") continue;
+      expect(winterMemberships[plan.link!]?.link).toBeTruthy();
+      expect(winterPlanOffer(plan, during)).toBeDefined();
     }
   });
   test("nothing is offered outside the sale", () => {

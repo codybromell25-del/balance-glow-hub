@@ -56,7 +56,7 @@
 
 ## Winter Sale (26 Dec 2026 – 4 Jan 2027)
 - [x] Pack sale prices and dates built on every purchase surface, plus home banner (preview only)
-- [ ] Membership half-price first month: waiting on Cody for five Momence checkout links or a promo code (hidden from visitors until then)
+- [x] Membership half-price first month: five supplied Momence checkout links connected (preview only)
 - [ ] Confirm pack checkout links (currently the Black Friday ones)
 - [ ] Mat certification 10% offer: waiting on Cody's approval and checkout links
 - [ ] Publish before 26 December: waiting for Cody's go

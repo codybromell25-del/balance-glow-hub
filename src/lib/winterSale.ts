@@ -21,13 +21,13 @@ export const winterPacks: Record<string, PackOffer> = {
   "https://momence.com/m/771510": { usual: 84, sale: 70, link: "https://momence.com/m/986691" },
 };
 
-/** Usual Momence membership link -> half-price first month. Sale checkout links are still to be supplied. */
+/** Usual Momence membership link -> half-price first month and its Winter Sale checkout. */
 export const winterMemberships: Record<string, PlanOffer> = {
-  "https://momence.com/m/971003": { firstMonth: 42.5 }, // Reformer 4
-  "https://momence.com/m/971006": { firstMonth: 77.5 }, // Reformer 8
-  "https://momence.com/m/971005": { firstMonth: 105 }, // Reformer 12
-  "https://momence.com/m/771514": { firstMonth: 25 }, // Mat, Barre & Yoga 4
-  "https://momence.com/m/971008": { firstMonth: 45 }, // Mat, Barre & Yoga 8
+  "https://momence.com/m/971003": { firstMonth: 42.5, link: "https://momence.com/m/1017563" }, // Reformer 4
+  "https://momence.com/m/971006": { firstMonth: 77.5, link: "https://momence.com/m/1017564" }, // Reformer 8
+  "https://momence.com/m/971005": { firstMonth: 105, link: "https://momence.com/m/1018182" }, // Reformer 12
+  "https://momence.com/m/771514": { firstMonth: 25, link: "https://momence.com/m/1018183" }, // Mat, Barre & Yoga 4
+  "https://momence.com/m/971008": { firstMonth: 45, link: "https://momence.com/m/1018184" }, // Mat, Barre & Yoga 8
 };
 
 /** Editor preview or ?sale=preview: shows the sale early so it can be reviewed. */
