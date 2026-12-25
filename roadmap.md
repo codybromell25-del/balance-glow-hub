@@ -2,6 +2,7 @@
 - [x] Christmas logo: use supplied artwork, matching icons, and restore regular branding on 2 January 2027 (preview only)
 - [x] Schedule automatic launch and removal times for the 2026–2027 pop-ups in Irish time
 - [x] Keep scheduled pop-ups visible before launch, but disable purchasing until their release time
+- [ ] Confirm Sunday Reset's five Momence links (currently "Session not found"); member/public booking schedule and studio buttons are built in preview
 - [x] Retire Black Friday everywhere, restore regular pack prices/links, and redirect the expired sale page to Pricing (preview only)
 - [x] Black Friday: dedicated page with all three offers and direct purchase links
 - [x] Black Friday: pop-up and quick-buy guide lead to the dedicated page

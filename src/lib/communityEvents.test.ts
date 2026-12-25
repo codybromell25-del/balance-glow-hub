@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { communityEvents, eventLocations, getPublishedEvents, isEventBookingOpen, isEventVisible } from "./communityEvents";
+import { communityEvents, eventLocations, getPublishedEvents, isEventBookingOpen, isEventMemberBookingOpen, isEventVisible, nextEventBoundary } from "./communityEvents";
 
 function event(name: string) {
   const match = communityEvents.find(item => item.name === name);
@@ -13,6 +13,10 @@ function visibleAt(name: string, date: string) {
 
 function bookingOpenAt(name: string, date: string) {
   return isEventBookingOpen(event(name), new Date(date));
+}
+
+function memberBookingOpenAt(name: string, date: string) {
+  return isEventMemberBookingOpen(event(name), new Date(date));
 }
 
 describe("event release list", () => {
@@ -38,13 +42,31 @@ describe("event release list", () => {
     expect(bookingOpenAt("Reformer X Barre", "2026-12-14T09:00:00+00:00")).toBe(false);
   });
 
-  test("Sunday Reset is visible beforehand, bookable from 29 December 2026 at 9am, and removed on 18 January 2027 at 9am", () => {
+  test("Sunday Reset opens to members on 27 December, everyone on 29 December, and disappears on 18 January at 9am", () => {
+    expect(visibleAt("Sunday Reset", "2026-12-27T08:59:59+00:00")).toBe(true);
+    expect(memberBookingOpenAt("Sunday Reset", "2026-12-27T08:59:59+00:00")).toBe(false);
+    expect(memberBookingOpenAt("Sunday Reset", "2026-12-27T09:00:00+00:00")).toBe(true);
+    expect(bookingOpenAt("Sunday Reset", "2026-12-27T09:00:00+00:00")).toBe(false);
     expect(visibleAt("Sunday Reset", "2026-12-29T08:59:59+00:00")).toBe(true);
     expect(bookingOpenAt("Sunday Reset", "2026-12-29T08:59:59+00:00")).toBe(false);
     expect(bookingOpenAt("Sunday Reset", "2026-12-29T09:00:00+00:00")).toBe(true);
     expect(visibleAt("Sunday Reset", "2027-01-18T08:59:59+00:00")).toBe(true);
     expect(visibleAt("Sunday Reset", "2027-01-18T09:00:00+00:00")).toBe(false);
     expect(bookingOpenAt("Sunday Reset", "2027-01-18T09:00:00+00:00")).toBe(false);
+  });
+
+  test("Sunday Reset uses the five supplied studio booking links", () => {
+    expect(event("Sunday Reset").locationLinks).toEqual({
+      Limerick: "https://momence.com/l/nmhj8E1L",
+      Clane: "https://momence.com/l/wyhvlDbO",
+      "Kildare Town": "https://momence.com/l/MjhQ79nk",
+      Blessington: "https://momence.com/l/MjhQ7W4W",
+      Bray: "https://momence.com/l/x9hGgWg2",
+    });
+  });
+
+  test("the page clock refreshes at the member booking boundary", () => {
+    expect(nextEventBoundary(new Date("2026-12-26T12:00:00+00:00"))?.toISOString()).toBe("2026-12-27T09:00:00.000Z");
   });
 
   test("Valentine’s Day is visible beforehand, bookable from 14 January 2027 at 9am, and removed on 15 February", () => {

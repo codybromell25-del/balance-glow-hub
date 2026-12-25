@@ -11,7 +11,9 @@ export type CommunityEvent = {
   locationLinks?: Record<string, string>;
   soldOut?: boolean;
   released: boolean;
-  /** Inclusive booking boundary, expressed in Irish local time. Events remain visible beforehand. */
+  /** Inclusive member early-booking boundary, expressed in Irish local time. */
+  memberLiveFrom?: string;
+  /** Inclusive public booking boundary, expressed in Irish local time. Events remain visible beforehand. */
   liveFrom?: string;
   /** Exclusive removal boundary, expressed in Irish local time. */
   liveUntil?: string;
@@ -63,7 +65,15 @@ export const communityEvents: CommunityEvent[] = [
     locations: allStudiosExceptEnfield,
     category: "pop-up",
     description: "Christmas is done. Your turn. Enjoy a feel-good Reformer class followed by essential oils, eye masks and a guided meditation. A little time to switch off and leave feeling like you’ve finally had a minute to yourself.",
+    locationLinks: {
+      Limerick: "https://momence.com/l/nmhj8E1L",
+      Clane: "https://momence.com/l/wyhvlDbO",
+      "Kildare Town": "https://momence.com/l/MjhQ79nk",
+      Blessington: "https://momence.com/l/MjhQ7W4W",
+      Bray: "https://momence.com/l/x9hGgWg2",
+    },
     released: true,
+    memberLiveFrom: "2026-12-27T09:00:00+00:00",
     liveFrom: "2026-12-29T09:00:00+00:00",
     liveUntil: "2027-01-18T09:00:00+00:00",
   },
@@ -146,14 +156,27 @@ export function isEventBookingOpen(event: CommunityEvent, now: Date = new Date()
   return !event.liveFrom || now.getTime() >= new Date(event.liveFrom).getTime();
 }
 
+export function isEventMemberBookingOpen(event: CommunityEvent, now: Date = new Date()) {
+  if (!isEventVisible(event, now) || !event.memberLiveFrom) return false;
+  return now.getTime() >= new Date(event.memberLiveFrom).getTime();
+}
+
 export function getPublishedEvents(now: Date = new Date()) {
   return communityEvents
     .filter(event => isEventVisible(event, now))
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-// Evaluated when a visitor opens the site. Future events are listed; their booking stays closed until liveFrom.
-export const publishedEvents = getPublishedEvents();
+// The next release or removal boundary lets the Events page refresh itself without a reload.
+export function nextEventBoundary(now: Date = new Date()) {
+  const next = communityEvents
+    .flatMap(event => [event.memberLiveFrom, event.liveFrom, event.liveUntil])
+    .filter((value): value is string => Boolean(value))
+    .map(value => new Date(value).getTime())
+    .filter(time => time > now.getTime())
+    .sort((a, b) => a - b)[0];
+  return next === undefined ? undefined : new Date(next);
+}
 
 export function eventPrice(category: CommunityEvent["category"], isMember = false) {
   if (category === "treat") return null;
