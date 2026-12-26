@@ -117,7 +117,7 @@ const Pricing = () => {
         <section className="container mx-auto max-w-6xl px-5 py-12 md:py-16">
           <Eyebrow>New here?</Eyebrow>
           <h2 className="font-heading italic text-4xl md:text-6xl">Your first taste of balance<Dot /></h2>
-          <div className="mt-8 max-w-xl">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
               <article className="flex min-w-0 flex-col rounded-lg border border-border bg-sage/15 p-6 md:p-8">
                 <h3 className="font-heading italic text-2xl">{type === "reformer" ? "Reformer" : "Mat, Barre & Yoga"}</h3>
                 <p className="mt-3 text-lg font-semibold">{d.intro.label}</p>
@@ -125,6 +125,17 @@ const Pricing = () => {
                 <Button asChild className="mt-auto h-auto w-full whitespace-normal bg-sage text-sage-foreground px-4 py-3 hover:bg-sage/80">
                   <a href={d.intro.link} target="_blank" rel="noopener noreferrer">
                     Claim intro · {type === "reformer" ? "Reformer" : "Mat, Barre & Yoga"} →
+                  </a>
+                </Button>
+              </article>
+              <article className="flex min-w-0 flex-col rounded-lg border border-sage/50 bg-background p-6 md:p-8">
+                <h3 className="font-heading italic text-2xl">{type === "reformer" ? "Reformer taster class" : "Mat, Barre & Yoga taster class"}</h3>
+                <p className="mt-3 text-lg font-semibold">1 taster class for {type === "reformer" ? "€20" : "€12"}</p>
+                <p className="mt-3 text-sm text-foreground/75">For brand-new clients. A friendly introduction to the fundamentals — no previous experience needed.</p>
+                <p className="mt-3 mb-6 text-sm text-foreground/75">Pass expires after 30 days.</p>
+                <Button asChild className="mt-auto h-auto w-full whitespace-normal bg-sage text-sage-foreground px-4 py-3 hover:bg-sage/80">
+                  <a href={type === "reformer" ? "https://momence.com/m/602322" : "https://momence.com/m/1013015"} target="_blank" rel="noopener noreferrer">
+                    Get taster pass · {type === "reformer" ? "Reformer" : "Mat, Barre & Yoga"} →
                   </a>
                 </Button>
               </article>
